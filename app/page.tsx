@@ -1,101 +1,201 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import { useEffect, useState } from 'react';
+import { getStats, getWaStatus } from '@/lib/v2/api';
+import type { StatsResponse, WaStatusResponse } from '@/lib/v2/api';
+import { StatCard } from '@/components/v2/StatCard';
+import {
+  MessageSquare,
+  BrainCircuit,
+  GitMerge,
+  UserCheck,
+  Wifi,
+  WifiOff,
+  RefreshCw,
+} from 'lucide-react';
+
+const HOW_IT_WORKS = [
+  {
+    step: '01',
+    icon: <MessageSquare size={20} className="text-primary" />,
+    title: 'WhatsApp / Voice in',
+    desc: 'Pilgrims or operators send a text or voice message — any language — to the system WhatsApp number.',
+  },
+  {
+    step: '02',
+    icon: <BrainCircuit size={20} className="text-primary" />,
+    title: 'Claude parses & fills gaps',
+    desc: 'Claude extracts name, gender, age band, appearance, last-seen landmark and normalises it across languages.',
+  },
+  {
+    step: '03',
+    icon: <GitMerge size={20} className="text-primary" />,
+    title: 'Probabilistic matching',
+    desc: 'Fusion scoring combines phonetic name, appearance tags, zone proximity, age and mobile last-4 into a confidence band.',
+  },
+  {
+    step: '04',
+    icon: <UserCheck size={20} className="text-primary" />,
+    title: 'Operator review & broadcast',
+    desc: 'REVIEW-band pairs go to operators. Confirmed matches trigger a WhatsApp broadcast to the family and receiving centre.',
+  },
+];
+
+export default function OverviewPage() {
+  const [stats, setStats] = useState<StatsResponse | null>(null);
+  const [wa, setWa] = useState<WaStatusResponse | null>(null);
+  const [statsError, setStatsError] = useState(false);
+
+  async function fetchAll() {
+    try {
+      const s = await getStats();
+      setStats(s);
+      setStatsError(false);
+    } catch {
+      setStatsError(true);
+    }
+
+    try {
+      const w = await getWaStatus();
+      setWa(w);
+    } catch {
+      setWa({ connected: false, qr: null, updated_at: null });
+    }
+  }
+
+  useEffect(() => {
+    void fetchAll();
+    const id = setInterval(() => void fetchAll(), 5000);
+    return () => clearInterval(id);
+  }, []);
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="space-y-10">
+      {/* Hero */}
+      <section>
+        <div className="flex items-start justify-between gap-4 flex-wrap">
+          <div>
+            <h1 className="font-display text-4xl text-ink leading-tight tracking-tight mb-2">
+              Cross-centre reunion for the phoneless,{' '}
+              <span className="text-primary">over WhatsApp.</span>
+            </h1>
+            <p className="text-body max-w-2xl leading-relaxed">
+              JeevSamveda Setu v2 matches LOST and FOUND reports across all pilgrimage centres using
+              probabilistic record linkage — working even when names are unknown, languages differ
+              and mobile numbers are absent.
+            </p>
+          </div>
+          <div className="shrink-0">
+            <WaStatusPanel wa={wa} />
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+      </section>
+
+      {/* Stats */}
+      <section>
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="text-xs font-medium uppercase tracking-wider text-muted-soft">
+            Live system stats
+          </h2>
+          <div className="flex items-center gap-2 text-xs text-muted-soft">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
+            Updates every 5 s
+          </div>
+        </div>
+        {statsError ? (
+          <div className="bg-error/8 border border-error/25 rounded-lg px-4 py-3 text-sm text-error flex items-center gap-2">
+            <RefreshCw size={14} />
+            Unable to reach API — retrying…
+          </div>
+        ) : stats ? (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            <StatCard label="Persons" value={stats.persons} />
+            <StatCard label="Reports" value={stats.reports} />
+            <StatCard label="Matches" value={stats.matches} accent="green" />
+            <StatCard label="Review open" value={stats.review_open} accent="amber" />
+            <StatCard label="Auto-merges" value={stats.auto_merges} accent="coral" />
+            <StatCard label="Candidates" value={stats.candidates} />
+            <StatCard label="Outbox" value={stats.outbox_pending} />
+            <StatCard label="Ingest queue" value={stats.ingest_pending} />
+            <StatCard label="Seeded" value={stats.seeded} sub="synthetic baseline" />
+            <StatCard label="Runtime" value={stats.runtime_persons} sub="live ingest" />
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            {Array.from({ length: 10 }).map((_, i) => (
+              <div
+                key={i}
+                className="bg-surface-card border border-hairline rounded-lg px-5 py-4 h-20 animate-pulse"
+              />
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* How it works */}
+      <section>
+        <h2 className="font-display text-2xl text-ink mb-5 tracking-tight">How it works</h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {HOW_IT_WORKS.map((s) => (
+            <div key={s.step} className="bg-surface-card border border-hairline rounded-xl p-5">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="font-mono text-xs text-muted-soft">{s.step}</span>
+                {s.icon}
+              </div>
+              <h3 className="font-sans font-semibold text-ink text-sm mb-1.5">{s.title}</h3>
+              <p className="text-xs text-body leading-relaxed">{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function WaStatusPanel({ wa }: { wa: WaStatusResponse | null }) {
+  if (!wa) {
+    return (
+      <div className="bg-surface-card border border-hairline rounded-xl px-4 py-3 w-48 animate-pulse h-20" />
+    );
+  }
+
+  return (
+    <div
+      className={`bg-surface-card border rounded-xl px-4 py-3 w-52 ${
+        wa.connected ? 'border-success/40' : 'border-hairline'
+      }`}
+    >
+      <div className="flex items-center gap-2 mb-1">
+        {wa.connected ? (
+          <Wifi size={15} className="text-success" />
+        ) : (
+          <WifiOff size={15} className="text-muted-soft" />
+        )}
+        <span className="text-xs font-semibold text-ink">WhatsApp</span>
+        <span
+          className={`ml-auto text-[10px] font-medium uppercase tracking-wider px-1.5 py-0.5 rounded-full ${
+            wa.connected
+              ? 'bg-success/10 text-success'
+              : 'bg-surface-soft text-muted-soft'
+          }`}
         >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+          {wa.connected ? 'Connected' : 'Offline'}
+        </span>
+      </div>
+      {!wa.connected && wa.qr && (
+        <div className="mt-2">
+          <p className="text-[10px] text-muted-soft mb-1">Scan QR to connect:</p>
+          <pre className="text-[8px] font-mono bg-canvas border border-hairline rounded p-1 overflow-auto leading-none whitespace-pre text-ink">
+            {wa.qr}
+          </pre>
+        </div>
+      )}
+      {wa.connected && (
+        <p className="text-xs text-muted-soft">
+          Inbound messages are being processed
+          {wa.updated_at ? ` · ${new Date(wa.updated_at).toLocaleTimeString()}` : ''}.
+        </p>
+      )}
     </div>
   );
 }

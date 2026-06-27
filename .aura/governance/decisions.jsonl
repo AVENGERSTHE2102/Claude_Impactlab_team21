@@ -1,0 +1,55 @@
+{"ts":"2026-06-27T05:48:45.367Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/types.ts","category":"ui","lines":72,"summary":"export type Severity = 'RED' | 'AMBER' | 'GREEN';"}
+{"ts":"2026-06-27T05:49:24.737Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/claude.ts","category":"ui","lines":73,"summary":"import Anthropic from '@anthropic-ai/sdk';"}
+{"ts":"2026-06-27T05:49:53.130Z","file":"/Users/aditya/Developer/claude/jeevsamveda/components/case-card.tsx","category":"api","lines":92,"summary":"'use client';"}
+{"ts":"2026-06-27T05:50:12.560Z","file":"/Users/aditya/Developer/claude/jeevsamveda/app/api/register/route.ts","category":"api","lines":68,"summary":"import { NextRequest, NextResponse } from 'next/server';"}
+{"ts":"2026-06-27T05:50:23.861Z","file":"/Users/aditya/Developer/claude/jeevsamveda/app/api/intake/route.ts","category":"api","lines":66,"summary":"import { NextRequest, NextResponse } from 'next/server';"}
+{"ts":"2026-06-27T05:50:35.965Z","file":"/Users/aditya/Developer/claude/jeevsamveda/app/api/cases/route.ts","category":"api","lines":52,"summary":"import { NextRequest, NextResponse } from 'next/server';"}
+{"ts":"2026-06-27T05:50:47.632Z","file":"/Users/aditya/Developer/claude/jeevsamveda/app/api/cases/[id]/reunite/route.ts","category":"api","lines":44,"summary":"import { NextRequest, NextResponse } from 'next/server';"}
+{"ts":"2026-06-27T05:51:40.914Z","file":"/Users/aditya/Developer/claude/jeevsamveda/app/page.tsx","category":"ui","lines":93,"summary":"import Link from 'next/link';"}
+{"ts":"2026-06-27T05:52:05.986Z","file":"/Users/aditya/Developer/claude/jeevsamveda/app/register/page.tsx","category":"ui","lines":164,"summary":"'use client';"}
+{"ts":"2026-06-27T05:52:44.680Z","file":"/Users/aditya/Developer/claude/jeevsamveda/app/intake/page.tsx","category":"ui","lines":194,"summary":"'use client';"}
+{"ts":"2026-06-27T05:53:05.089Z","file":"/Users/aditya/Developer/claude/jeevsamveda/app/dashboard/page.tsx","category":"ui","lines":144,"summary":"'use client';"}
+{"ts":"2026-06-27T05:53:28.441Z","file":"/Users/aditya/Developer/claude/jeevsamveda/supabase/schema.sql","category":"schema","lines":71,"summary":"-- Enable UUID extension"}
+{"ts":"2026-06-27T05:54:05.381Z","file":"/Users/aditya/Developer/claude/jeevsamveda/README.md","category":"api","lines":67,"summary":"JeevSamveda — Kumbh Nashik 2027"}
+{"ts":"2026-06-27T07:04:18.219Z","file":"/Users/aditya/.claude/plans/jeevsamveda-mvp-hashed-steele.md","category":"service","lines":93,"summary":"BANDHU MESH — Offline Mesh Simulation Feature (on top of JeevSamveda)"}
+{"ts":"2026-06-27T07:06:16.497Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/simulation/types.ts","category":"ui","lines":104,"summary":"BANDHU MESH simulation — core types for the offline field-mesh engine."}
+{"ts":"2026-06-27T07:06:23.936Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/simulation/rng.ts","category":"ui","lines":36,"summary":"Deterministic seeded PRNG (mulberry32). No external dependency."}
+{"ts":"2026-06-27T07:06:34.099Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/simulation/rssi.ts","category":"database","lines":54,"summary":"Log-distance path-loss RSSI model + range maths."}
+{"ts":"2026-06-27T07:06:42.843Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/simulation/grid.ts","category":"ui","lines":48,"summary":"Uniform spatial-hash grid for O(n) neighbour queries."}
+{"ts":"2026-06-27T07:07:03.301Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/simulation/separation.ts","category":"ui","lines":48,"summary":"On-device separation detection: each bonded member tracks its rolling-average"}
+{"ts":"2026-06-27T07:08:42.954Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/simulation/mesh.ts","category":"database","lines":305,"summary":"BANDHU MESH field-layer engine: deterministic, tick-based (100 ms/tick)."}
+{"ts":"2026-06-27T07:09:19.595Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/simulation/beaconGraph.ts","category":"schema","lines":94,"summary":"Beacon landmark graph — the offline navigation substrate. Landmarks are the"}
+{"ts":"2026-06-27T07:09:53.772Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/simulation/metrics.ts","category":"ui","lines":56,"summary":"Turns raw per-run metrics into the headline numbers the PoC reports."}
+{"ts":"2026-06-27T07:10:08.437Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/simulation/scenarios.ts","category":"ui","lines":82,"summary":"Default config, presets, and the headless sweep runners that produce the"}
+{"ts":"2026-06-27T07:17:53.031Z","file":"/Users/aditya/Developer/claude/jeevsamveda/scripts/parse-kml.ts","category":"ui","lines":110,"summary":"Build-time KML parser. Reads the three Nashik Kumbh KML datasets and emits a"}
+{"ts":"2026-06-27T07:20:41.657Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/simulation/geo.ts","category":"ui","lines":110,"summary":"Bridges the real Nashik KML geography (lib/geo/nashik.json) into the mesh"}
+{"ts":"2026-06-27T07:21:19.886Z","file":"/Users/aditya/Developer/claude/jeevsamveda/scripts/geo-smoke.ts","category":"ui","lines":36,"summary":"Validates geo-mode delivery on real Nashik zones. npx tsx scripts/geo-smoke.ts"}
+{"ts":"2026-06-27T07:25:14.850Z","file":"/Users/aditya/Developer/claude/jeevsamveda/app/api/mesh/cases/route.ts","category":"api","lines":87,"summary":"import { NextRequest, NextResponse } from 'next/server';"}
+{"ts":"2026-06-27T07:25:20.267Z","file":"/Users/aditya/Developer/claude/jeevsamveda/tailwind.config.ts","category":"auth","lines":50,"summary":"import type { Config } from \"tailwindcss\";"}
+{"ts":"2026-06-27T07:25:25.978Z","file":"/Users/aditya/Developer/claude/jeevsamveda/components/mesh/AssumptionsPanel.tsx","category":"ui","lines":75,"summary":"const PROVES: string[] = ["}
+{"ts":"2026-06-27T07:25:26.546Z","file":"/Users/aditya/Developer/claude/jeevsamveda/components/mesh/MeshCanvas.tsx","category":"ui","lines":162,"summary":"'use client';"}
+{"ts":"2026-06-27T07:25:41.810Z","file":"/Users/aditya/Developer/claude/jeevsamveda/components/mesh/MeshControls.tsx","category":"ui","lines":167,"summary":"'use client';"}
+{"ts":"2026-06-27T07:25:44.057Z","file":"/Users/aditya/Developer/claude/jeevsamveda/components/nav.tsx","category":"ui","lines":41,"summary":"import Link from 'next/link';"}
+{"ts":"2026-06-27T07:25:50.737Z","file":"/Users/aditya/Developer/claude/jeevsamveda/components/mesh/MeshMetrics.tsx","category":"ui","lines":212,"summary":"'use client';"}
+{"ts":"2026-06-27T07:28:09.633Z","file":"/Users/aditya/Developer/claude/jeevsamveda/app/mesh/page.tsx","category":"ui","lines":248,"summary":"'use client';"}
+{"ts":"2026-06-27T07:30:28.395Z","file":"/Users/aditya/Developer/claude/jeevsamveda/app/page.tsx","category":"ui","lines":102,"summary":"import Link from 'next/link';"}
+{"ts":"2026-06-27T07:47:22.720Z","file":"/Users/aditya/Developer/claude/jeevsamveda/components/mesh/MeshMap.tsx","category":"ui","lines":135,"summary":"'use client';"}
+{"ts":"2026-06-27T07:49:57.862Z","file":"/Users/aditya/Developer/claude/jeevsamveda/components/mesh/MeshMap.tsx","category":"ui","lines":141,"summary":"'use client';"}
+{"ts":"2026-06-27T09:45:59.978Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/types2.ts","category":"ui","lines":238,"summary":""}
+{"ts":"2026-06-27T09:46:21.039Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/config2.ts","category":"database","lines":107,"summary":""}
+{"ts":"2026-06-27T09:46:58.256Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/matching/phonetics.ts","category":"ui","lines":189,"summary":""}
+{"ts":"2026-06-27T09:47:32.551Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/gazetteer/landmarks.ts","category":"ui","lines":44,"summary":""}
+{"ts":"2026-06-27T09:47:55.674Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/gazetteer/index.ts","category":"ui","lines":140,"summary":""}
+{"ts":"2026-06-27T09:50:11.685Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/matching/features.ts","category":"ui","lines":152,"summary":""}
+{"ts":"2026-06-27T09:50:22.175Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/matching/fuse.ts","category":"ui","lines":52,"summary":""}
+{"ts":"2026-06-27T09:50:43.425Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/matching/blocking.ts","category":"ui","lines":108,"summary":""}
+{"ts":"2026-06-27T09:50:53.631Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/matching/embed.ts","category":"database","lines":40,"summary":""}
+{"ts":"2026-06-27T09:51:39.666Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/claude2/parse.ts","category":"ui","lines":85,"summary":""}
+{"ts":"2026-06-27T09:52:00.567Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/claude2/adjudicate.ts","category":"ui","lines":86,"summary":""}
+{"ts":"2026-06-27T09:52:07.952Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/matching/matcher.ts","category":"database","lines":30,"summary":""}
+{"ts":"2026-06-27T09:53:05.560Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/store2.ts","category":"schema","lines":260,"summary":""}
+{"ts":"2026-06-27T09:53:34.305Z","file":"/Users/aditya/Developer/claude/jeevsamveda/lib/matching/index.ts","category":"ui","lines":169,"summary":""}
+{"ts":"2026-06-27T09:54:38.487Z","file":"/Users/aditya/Developer/claude/jeevsamveda/scripts/seed-persons.ts","category":"ui","lines":186,"summary":""}
+{"ts":"2026-06-27T09:55:31.360Z","file":"/Users/aditya/Developer/claude/jeevsamveda/scripts/eval-matching.ts","category":"ui","lines":82,"summary":""}
+{"ts":"2026-06-27T10:08:17.994Z","file":"/Users/aditya/Developer/claude/jeevsamveda/SETU.md","category":"api","lines":130,"summary":"JeevSamveda · Setu — WhatsApp-native cross-center reunion for Kumbh Mela 2027"}
+{"ts":"2026-06-27T10:08:50.860Z","file":"/Users/aditya/Developer/claude/jeevsamveda/scripts/smoke-v2.ts","category":"ui","lines":54,"summary":""}
