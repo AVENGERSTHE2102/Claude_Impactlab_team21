@@ -1,5 +1,5 @@
 /**
- * JeevSamveda Setu v2 — typed fetch helpers.
+ * JeevSamveda Setu — typed fetch helpers.
  * All URLs are relative so they work in both client and server components.
  */
 
@@ -8,7 +8,7 @@ import type {
   ScoredCandidate,
   ReportRecord,
   AuditEntry,
-} from '@/lib/types2';
+} from '@/lib/types';
 
 // ---------------------------------------------------------------------------
 // Response shapes
@@ -144,15 +144,15 @@ async function apiFetch<T>(url: string, init?: RequestInit): Promise<T> {
 // ---------------------------------------------------------------------------
 
 export function getStats(): Promise<StatsResponse> {
-  return apiFetch<StatsResponse>('/api/v2/stats');
+  return apiFetch<StatsResponse>('/api/stats');
 }
 
 export function getReports(): Promise<ReportsResponse> {
-  return apiFetch<ReportsResponse>('/api/v2/reports');
+  return apiFetch<ReportsResponse>('/api/reports');
 }
 
 export function createReport(body: CreateReportBody): Promise<CreateReportResponse> {
-  return apiFetch<CreateReportResponse>('/api/v2/reports', {
+  return apiFetch<CreateReportResponse>('/api/reports', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
@@ -160,11 +160,11 @@ export function createReport(body: CreateReportBody): Promise<CreateReportRespon
 }
 
 export function getReview(): Promise<ReviewResponse> {
-  return apiFetch<ReviewResponse>('/api/v2/review');
+  return apiFetch<ReviewResponse>('/api/review');
 }
 
 export function runMatch(person_id: string): Promise<RunMatchResponse> {
-  return apiFetch<RunMatchResponse>('/api/v2/match/run', {
+  return apiFetch<RunMatchResponse>('/api/match/run', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ person_id }),
@@ -176,7 +176,7 @@ export function decide(
   decision: 'SAME' | 'DIFFERENT' | 'UNSURE',
   operator: string,
 ): Promise<{ ok: true }> {
-  return apiFetch<{ ok: true }>(`/api/v2/match/${id}/decide`, {
+  return apiFetch<{ ok: true }>(`/api/match/${id}/decide`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ decision, operator } satisfies DecideBody),
@@ -184,11 +184,11 @@ export function decide(
 }
 
 export function getCase(id: string): Promise<CaseResponse> {
-  return apiFetch<CaseResponse>(`/api/v2/case/${id}`);
+  return apiFetch<CaseResponse>(`/api/case/${id}`);
 }
 
 export function broadcast(body: BroadcastBody): Promise<BroadcastResponse> {
-  return apiFetch<BroadcastResponse>('/api/v2/broadcast', {
+  return apiFetch<BroadcastResponse>('/api/broadcast', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
@@ -196,13 +196,13 @@ export function broadcast(body: BroadcastBody): Promise<BroadcastResponse> {
 }
 
 export function getAudit(): Promise<AuditResponse> {
-  return apiFetch<AuditResponse>('/api/v2/audit');
+  return apiFetch<AuditResponse>('/api/audit');
 }
 
 export function getGeo(): Promise<GeoResponse> {
-  return apiFetch<GeoResponse>('/api/v2/geo');
+  return apiFetch<GeoResponse>('/api/geo');
 }
 
 export function getWaStatus(): Promise<WaStatusResponse> {
-  return apiFetch<WaStatusResponse>('/api/v2/wa/status');
+  return apiFetch<WaStatusResponse>('/api/wa/status');
 }

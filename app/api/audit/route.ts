@@ -1,7 +1,7 @@
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-import { allAudit } from '../../../../lib/store2';
+import { allAudit } from '@/lib/store';
 
 export async function GET() {
   try {

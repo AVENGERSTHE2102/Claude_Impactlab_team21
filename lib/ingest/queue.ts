@@ -6,7 +6,7 @@
  * ERROR so the item is not reprocessed on the next drain call.
  */
 
-import { pendingIngest, markIngest } from '../store2';
+import { pendingIngest, markIngest } from '../store';
 import { processReport, type ProcessReportInput } from './pipeline';
 
 /** Drain all pending ingest items. Returns the count of items processed. */

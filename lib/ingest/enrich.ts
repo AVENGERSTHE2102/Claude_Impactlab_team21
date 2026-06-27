@@ -3,8 +3,8 @@
  * that API consumers (and the UI) never have to do a second lookup.
  */
 
-import type { Candidate, ScoredCandidate } from '../types2';
-import { getPerson } from '../store2';
+import type { Candidate, ScoredCandidate } from '../types';
+import { getPerson } from '../store';
 
 /** Attach query + candidate Person records to a raw Candidate.
  *  Returns null if either person has been removed from the store (should be rare). */

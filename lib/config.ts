@@ -1,10 +1,10 @@
 /**
- * Central configuration for the v2 matching engine: models, fusion weights,
+ * Central configuration for the matching engine: models, fusion weights,
  * thresholds, age-band ordering, language families. Everything tunable lives
  * here so field calibration touches one file.
  */
 
-import type { AgeBand } from './types2';
+import type { AgeBand } from './types';
 
 // ---------------------------------------------------------------------------
 // Models (configurable via env). Default to the model already wired in the app.

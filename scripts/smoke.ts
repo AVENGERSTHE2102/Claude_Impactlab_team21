@@ -1,10 +1,10 @@
 /**
  * End-to-end smoke test of the live pipeline (uses the real ANTHROPIC_API_KEY):
- *   npx tsx scripts/smoke-v2.ts
+ *   npx tsx scripts/smoke.ts
  *
  * Drives a realistic FOUND-person report through: Claude parse/normalize/fill-gaps
  * → Person projection → blocking → per-field features → fusion → Claude adjudication
- * → candidate bands. Prints what an operator would see on /v2/review.
+ * → candidate bands. Prints what an operator would see on /review.
  *
  * Writes a test person into lib/data/runtime.json (delete that file to reset).
  */

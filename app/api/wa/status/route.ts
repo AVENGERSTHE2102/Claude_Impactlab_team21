@@ -1,7 +1,7 @@
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-import { getWaRuntimeStatus, updateWaRuntimeStatus } from '../../../../../lib/store2';
+import { getWaRuntimeStatus, updateWaRuntimeStatus } from '@/lib/store';
 
 const noStore = {
   headers: {

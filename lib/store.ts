@@ -1,10 +1,10 @@
 /**
- * File-backed data store for v2 ("Setu").
+ * File-backed data store for Setu.
  *
  * Why a file store and not Supabase for the demo: it runs end-to-end with only
  * an ANTHROPIC_API_KEY (no DB migration on hackathon day), it's deterministic,
  * and it ships the seeded 2,500-record population as a single JSON. The Supabase
- * schema for the production path is in supabase/schema_v2.sql.
+ * schema for the production path is in supabase/schema.sql.
  *
  * Layout (lib/data/):
  *   persons.seed.json  — generated baseline population (read-only)
@@ -18,7 +18,7 @@ import fs from 'fs';
 import path from 'path';
 import type {
   Person, ReportRecord, Candidate, ConfirmedMatch, AuditEntry,
-} from './types2';
+} from './types';
 
 const DATA_DIR = path.join(process.cwd(), 'lib', 'data');
 const SEED_FILE = path.join(DATA_DIR, 'persons.seed.json');
@@ -97,7 +97,7 @@ function persist() {
     fs.writeFileSync(RUNTIME_FILE, JSON.stringify(runtime, null, 0));
   } catch (e) {
     // best-effort; demo continues from memory even if disk is read-only
-    console.error('store2 persist failed:', (e as Error).message);
+    console.error('store persist failed:', (e as Error).message);
   }
 }
 

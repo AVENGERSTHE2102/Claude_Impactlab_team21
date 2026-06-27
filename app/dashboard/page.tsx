@@ -2,10 +2,10 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
-import { getStats, getReports } from '@/lib/v2/api';
-import type { StatsResponse } from '@/lib/v2/api';
-import type { Person, ReportRecord } from '@/lib/types2';
-import { StatCard } from '@/components/v2/StatCard';
+import { getStats, getReports } from '@/lib/api';
+import type { StatsResponse } from '@/lib/api';
+import type { Person, ReportRecord } from '@/lib/types';
+import { StatCard } from '@/components/StatCard';
 import { RefreshCw, ChevronRight, Image as ImageIcon, MessageSquareText, Volume2 } from 'lucide-react';
 
 function roleBadge(role: 'LOST' | 'FOUND') {
@@ -132,7 +132,7 @@ export default function DashboardPage() {
               return (
                 <Link
                   key={r.id}
-                  href={r.person_id ? `/v2/case/${r.person_id}` : '/v2/dashboard'}
+                  href={r.person_id ? `/case/${r.person_id}` : '/dashboard'}
                   className="block bg-canvas border border-hairline rounded-xl p-4 hover:bg-surface-soft transition-colors"
                 >
                   <div className="flex items-start gap-3">
@@ -181,7 +181,7 @@ export default function DashboardPage() {
         <div className="text-center py-20 border border-hairline rounded-xl bg-surface-soft">
           <p className="text-body-strong font-medium mb-1">No persons registered yet</p>
           <p className="text-sm text-muted-soft">
-            Go to <Link href="/v2/operator" className="text-primary underline">Operator</Link> to register a person.
+            Go to <Link href="/operator" className="text-primary underline">Operator</Link> to register a person.
           </p>
         </div>
       )}
@@ -236,7 +236,7 @@ export default function DashboardPage() {
                   <td className="px-4 py-3 text-xs text-muted-soft">{timeAgo(p.reported_at)}</td>
                   <td className="px-4 py-3">
                     <Link
-                      href={`/v2/case/${p.id}`}
+                      href={`/case/${p.id}`}
                       className="flex items-center gap-0.5 text-xs text-primary hover:text-primary-active transition-colors"
                     >
                       View <ChevronRight size={12} />

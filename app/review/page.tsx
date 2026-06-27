@@ -2,9 +2,9 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
-import { getReview, decide } from '@/lib/v2/api';
-import type { Person, ReportRecord, ScoredCandidate } from '@/lib/types2';
-import { ReviewCard } from '@/components/v2/ReviewCard';
+import { getReview, decide } from '@/lib/api';
+import type { Person, ReportRecord, ScoredCandidate } from '@/lib/types';
+import { ReviewCard } from '@/components/ReviewCard';
 import { CheckCircle2, ChevronRight, Image as ImageIcon, MessageSquareText, RefreshCw, Volume2 } from 'lucide-react';
 
 type Finding = { report: ReportRecord; person: Person | null };
@@ -153,7 +153,7 @@ export default function ReviewPage() {
               const media = mediaFor(report);
               const Icon = media === 'voice' ? Volume2 : media === 'image' ? ImageIcon : MessageSquareText;
               const highlights = report.normalized?.highlights ?? [];
-              const href = person ? `/v2/case/${person.id}` : '/v2/review';
+              const href = person ? `/case/${person.id}` : '/review';
               return (
                 <Link
                   key={report.id}

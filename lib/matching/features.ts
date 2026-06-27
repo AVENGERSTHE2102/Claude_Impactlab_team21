@@ -7,9 +7,9 @@
  * 20%-no-mobile, vague-appearance records that defeat exact-match systems.
  */
 
-import type { Person, FieldFeature, AppearanceTags } from '../types2';
+import type { Person, FieldFeature, AppearanceTags } from '../types';
 import { nameSimilarity, phoneticEqual } from './phonetics';
-import { languageFamily, TIME_TAU_HOURS } from '../config2';
+import { languageFamily, TIME_TAU_HOURS } from '../config';
 import { haversineKm, zonesAdjacent } from '../gazetteer';
 
 function feat(field: string, sim: number, applicable: boolean, detail?: string): FieldFeature {

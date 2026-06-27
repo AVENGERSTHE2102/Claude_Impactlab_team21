@@ -1,5 +1,5 @@
 /**
- * Seed the v2 match index from the synthetic dataset.
+ * Seed the match index from the synthetic dataset.
  *
  *   npx tsx scripts/seed-persons.ts
  *
@@ -15,7 +15,7 @@ import fs from 'fs';
 import path from 'path';
 import { normalizeName } from '../lib/matching/phonetics';
 import { computeBlockingKeys, nameKeys, geoForLastSeen, ageOrd } from '../lib/matching/blocking';
-import type { Person, AppearanceTags } from '../lib/types2';
+import type { Person, AppearanceTags } from '../lib/types';
 
 const CSV = path.join(process.cwd(), '..', 'backend', 'Synthetic_Missing_Persons_2500.csv');
 const OUT_DIR = path.join(process.cwd(), 'lib', 'data');

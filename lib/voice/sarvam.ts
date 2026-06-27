@@ -5,7 +5,7 @@
  * Throws on missing key or non-200 so callers can fall back to Whisper.
  */
 
-import type { Transcription } from '../types2';
+import type { Transcription } from '../types';
 
 export async function sarvamTranscribe(audio: Buffer, mimeType: string): Promise<Transcription> {
   const apiKey = process.env.SARVAM_API_KEY;

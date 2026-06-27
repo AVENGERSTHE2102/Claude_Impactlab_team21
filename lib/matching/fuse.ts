@@ -7,8 +7,8 @@
  * are we" the design calls for.
  */
 
-import type { FieldFeature, FusionResult, Band } from '../types2';
-import { WEIGHTS, WEIGHT_TOTAL, BANDS } from '../config2';
+import type { FieldFeature, FusionResult, Band } from '../types';
+import { WEIGHTS, WEIGHT_TOTAL, BANDS } from '../config';
 
 export function fuse(features: FieldFeature[], matcherUncertainty = 0): FusionResult {
   const present = features.filter((f) => f.applicable);

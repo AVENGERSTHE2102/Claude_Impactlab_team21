@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { CheckCircle, XCircle, HelpCircle, MapPin, Clock } from 'lucide-react';
-import type { ScoredCandidate } from '@/lib/types2';
+import type { ScoredCandidate } from '@/lib/types';
 import { ConfidenceBar } from './ConfidenceBar';
 import { FieldDiff } from './FieldDiff';
 

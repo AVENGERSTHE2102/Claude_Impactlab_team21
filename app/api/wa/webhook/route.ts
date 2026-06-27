@@ -1,8 +1,8 @@
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-import { processReport } from '../../../../../lib/ingest/pipeline';
-import type { Role } from '../../../../../lib/types2';
+import { processReport } from '@/lib/ingest/pipeline';
+import type { Role } from '@/lib/types';
 
 export async function POST(req: Request) {
   try {

@@ -1,9 +1,9 @@
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-import * as store from '../../../../lib/store2';
-import { processReport } from '../../../../lib/ingest/pipeline';
-import type { Channel, ReportRecord, Role } from '../../../../lib/types2';
+import * as store from '@/lib/store';
+import { processReport } from '@/lib/ingest/pipeline';
+import type { Channel, ReportRecord, Role } from '@/lib/types';
 
 function stripHeavyReport(r: ReportRecord): ReportRecord {
   return {

@@ -3,13 +3,13 @@
  * Takes a raw Transcription (from Sarvam/Whisper/stub) and returns CleanedVoice:
  *   - cleaned disfluencies
  *   - English translation
- *   - extracted NormalizedReport fields (same shape as lib/claude2/parse.ts)
+ *   - extracted NormalizedReport fields (same shape as lib/claude/parse.ts)
  *   - operator highlights (top 3-5 actionable facts)
  */
 
-import { client, extractJson } from '../claude';
-import { MODELS, AGE_BANDS } from '../config2';
-import type { Transcription, CleanedVoice, NormalizedReport, VoiceHighlight } from '../types2';
+import { client, extractJson } from '../anthropic';
+import { MODELS, AGE_BANDS } from '../config';
+import type { Transcription, CleanedVoice, NormalizedReport, VoiceHighlight } from '../types';
 
 const STUB_TRANSCRIPT = '[voice transcription unavailable — no STT key configured]';
 

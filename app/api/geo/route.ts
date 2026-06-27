@@ -1,8 +1,8 @@
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-import { ZONE_CENTROIDS, allLandmarks } from '../../../../lib/gazetteer/index';
-import nashik from '../../../../lib/geo/nashik.json';
+import { ZONE_CENTROIDS, allLandmarks } from '@/lib/gazetteer/index';
+import nashik from '@/lib/geo/nashik.json';
 
 export async function GET() {
   try {

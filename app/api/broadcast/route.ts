@@ -1,8 +1,8 @@
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-import { getPerson, recipientsForZones, enqueueOutbox, audit } from '../../../../lib/store2';
-import { resolveLandmark, ZONE_ADJACENCY } from '../../../../lib/gazetteer/index';
+import { getPerson, recipientsForZones, enqueueOutbox, audit } from '@/lib/store';
+import { resolveLandmark, ZONE_ADJACENCY } from '@/lib/gazetteer/index';
 
 export async function POST(req: Request) {
   try {

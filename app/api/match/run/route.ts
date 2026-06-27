@@ -1,7 +1,7 @@
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-import { runMatch } from '../../../../../lib/matching/index';
+import { runMatch } from '@/lib/matching/index';
 
 export async function POST(req: Request) {
   try {

@@ -10,7 +10,7 @@
 import nashik from '../geo/nashik.json';
 import { LANDMARKS, type Landmark } from './landmarks';
 import { normalizeName } from '../matching/phonetics';
-import type { LandmarkResolution } from '../types2';
+import type { LandmarkResolution } from '../types';
 
 interface ZoneRaw {
   id: number;

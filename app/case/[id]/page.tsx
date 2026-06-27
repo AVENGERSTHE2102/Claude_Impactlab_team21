@@ -3,10 +3,10 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
-import { getCase } from '@/lib/v2/api';
-import type { CaseResponse } from '@/lib/v2/api';
-import { ReviewCard } from '@/components/v2/ReviewCard';
-import { HighlightedTranscript } from '@/components/v2/HighlightedTranscript';
+import { getCase } from '@/lib/api';
+import type { CaseResponse } from '@/lib/api';
+import { ReviewCard } from '@/components/ReviewCard';
+import { HighlightedTranscript } from '@/components/HighlightedTranscript';
 import { ArrowLeft, Clock, Image as ImageIcon, MapPin, User, Volume2 } from 'lucide-react';
 
 function ActionBadge({ action }: { action: string }) {
@@ -61,7 +61,7 @@ export default function CasePage() {
     <div className="space-y-6">
       {/* Back */}
       <Link
-        href="/v2/dashboard"
+        href="/dashboard"
         className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-body transition-colors"
       >
         <ArrowLeft size={14} /> Registry

@@ -9,7 +9,7 @@
     "lint": "next lint",
     "seed": "tsx scripts/seed-persons.ts",
     "eval": "tsx scripts/eval-matching.ts",
-    "smoke": "tsx scripts/smoke-v2.ts",
+    "smoke": "tsx scripts/smoke.ts",
     "worker": "tsx scripts/wa-worker.ts"
   },
   "dependencies": {

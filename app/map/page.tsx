@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getGeo } from '@/lib/v2/api';
-import type { GeoResponse } from '@/lib/v2/api';
-import { ZoneMap } from '@/components/v2/ZoneMap';
+import { getGeo } from '@/lib/api';
+import type { GeoResponse } from '@/lib/api';
+import { ZoneMap } from '@/components/ZoneMap';
 import { RefreshCw } from 'lucide-react';
 
 export default function MapPage() {

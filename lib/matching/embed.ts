@@ -14,7 +14,7 @@
  * No other file changes.
  */
 
-import type { Matcher, MatchInput, AdjudicationResult } from '../types2';
+import type { Matcher, MatchInput, AdjudicationResult } from '../types';
 
 export async function computeEmbedding(_text: string): Promise<number[] | null> {
   // Not wired yet. Returning null keeps the appearance feature on tag-overlap.

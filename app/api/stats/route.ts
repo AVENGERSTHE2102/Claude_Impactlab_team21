@@ -1,7 +1,7 @@
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-import * as store from '../../../../lib/store2';
+import * as store from '@/lib/store';
 
 export async function GET() {
   try {

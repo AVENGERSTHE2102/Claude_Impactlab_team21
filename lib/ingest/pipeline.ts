@@ -1,5 +1,5 @@
 /**
- * Ingestion pipeline for v2 ("Setu").
+ * Ingestion pipeline for Setu.
  *
  * personFromNormalized  — pure transformation: NormalizedReport + meta → Person
  * processReport         — full pipeline: raw input → parse/transcribe → Person → match
@@ -7,9 +7,9 @@
 
 import type {
   Person, ReportRecord, NormalizedReport, ScoredCandidate, Channel, Role,
-} from '../types2';
-import * as store from '../store2';
-import { parseAndNormalize, parseImageAndNormalize } from '../claude2/parse';
+} from '../types';
+import * as store from '../store';
+import { parseAndNormalize, parseImageAndNormalize } from '../claude/parse';
 import { normalizeName } from '../matching/phonetics';
 import { nameKeys, geoForLastSeen, ageOrd, computeBlockingKeys } from '../matching/blocking';
 import { runMatch } from '../matching/index';

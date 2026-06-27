@@ -1,8 +1,8 @@
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-import { getCandidate, getPerson, updateCandidate, audit } from '../../../../../../lib/store2';
-import { confirmMatch } from '../../../../../../lib/matching/index';
+import { getCandidate, getPerson, updateCandidate, audit } from '@/lib/store';
+import { confirmMatch } from '@/lib/matching/index';
 
 type Decision = 'SAME' | 'DIFFERENT' | 'UNSURE';
 

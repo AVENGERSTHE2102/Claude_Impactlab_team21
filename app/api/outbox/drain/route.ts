@@ -1,7 +1,7 @@
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-import { pendingOutbox, markOutbox } from '../../../../../lib/store2';
+import { pendingOutbox, markOutbox } from '@/lib/store';
 
 export async function POST(req: Request) {
   try {

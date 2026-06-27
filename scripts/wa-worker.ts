@@ -1,17 +1,17 @@
 /**
- * JeevSamveda Setu v2 — WhatsApp Worker
+ * JeevSamveda Setu — WhatsApp Worker
  *
  * Standalone long-lived process. Run with:
  *   npx tsx scripts/wa-worker.ts
  *
  * Responsibilities:
  *   1. Inits the WhatsApp provider (controlled by WA_IMPL env)
- *   2. Forwards inbound messages (text/audio) to /api/v2/wa/webhook
- *   3. Polls /api/v2/outbox/drain and sends pending outbound messages
- *   4. Posts periodic status to /api/v2/wa/status
+ *   2. Forwards inbound messages (text/audio) to /api/wa/webhook
+ *   3. Polls /api/outbox/drain and sends pending outbound messages
+ *   4. Posts periodic status to /api/wa/status
  */
 
-import { getProvider, BOT_MARKER } from '../lib/whatsapp/provider';
+import { getProvider, BOT_MARKER } from '@/lib/whatsapp/provider';
 
 // Next loads .env.local automatically, but this standalone tsx worker does not.
 // Load it here so APP_URL, WA_INTERCEPT, WA_REQUIRE_INTAKE_SIGNAL, and provider
@@ -36,13 +36,14 @@ async function safeFetch(
   url: string,
   body: unknown,
   label: string,
+  timeoutMs = 10_000,
 ): Promise<{ ok: boolean; data: unknown }> {
   try {
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(10_000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     const data = await res.json().catch(() => null);
     if (!res.ok) {
@@ -108,9 +109,10 @@ async function main() {
       }
 
       const { ok, data } = await safeFetch(
-        `${BASE_URL}/api/v2/wa/webhook`,
+        `${BASE_URL}/api/wa/webhook`,
         payload,
         'webhook',
+        120_000,
       );
 
       if (ok && data && typeof data === 'object' && 'reply' in data) {
@@ -151,7 +153,7 @@ async function main() {
     // 1. Report provider status to app
     try {
       const st = await provider.status();
-      await safeFetch(`${BASE_URL}/api/v2/wa/status`, st, 'status');
+      await safeFetch(`${BASE_URL}/api/wa/status`, st, 'status');
     } catch (err) {
       console.warn('[wa-worker] Status post error:', err);
     }
@@ -159,7 +161,7 @@ async function main() {
     // 2. Drain outbox — pick up messages queued by the app
     try {
       const { ok, data } = await safeFetch(
-        `${BASE_URL}/api/v2/outbox/drain`,
+        `${BASE_URL}/api/outbox/drain`,
         { markSent: true },
         'outbox/drain',
       );

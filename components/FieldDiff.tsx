@@ -1,4 +1,4 @@
-import type { FieldFeature, Person } from '@/lib/types2';
+import type { FieldFeature, Person } from '@/lib/types';
 import { CheckCircle, AlertCircle, XCircle, MinusCircle } from 'lucide-react';
 
 interface FieldDiffProps {

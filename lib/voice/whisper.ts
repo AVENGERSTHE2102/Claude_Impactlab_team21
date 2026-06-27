@@ -5,7 +5,7 @@
  * Throws on missing key or non-200 so callers know to use the stub.
  */
 
-import type { Transcription } from '../types2';
+import type { Transcription } from '../types';
 
 export async function whisperTranscribe(audio: Buffer, mimeType: string): Promise<Transcription> {
   const apiKey = process.env.GROQ_API_KEY;

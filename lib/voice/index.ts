@@ -5,7 +5,7 @@
  * transcribeAndClean()  → transcribe() + cleanAndExtract() — the main entry point
  */
 
-import type { Transcription, CleanedVoice } from '../types2';
+import type { Transcription, CleanedVoice } from '../types';
 import { sarvamTranscribe } from './sarvam';
 import { whisperTranscribe } from './whisper';
 import { cleanAndExtract } from './clean';

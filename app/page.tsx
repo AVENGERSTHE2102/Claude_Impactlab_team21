@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getStats, getWaStatus } from '@/lib/v2/api';
-import type { StatsResponse, WaStatusResponse } from '@/lib/v2/api';
-import { StatCard } from '@/components/v2/StatCard';
+import { getStats, getWaStatus } from '@/lib/api';
+import type { StatsResponse, WaStatusResponse } from '@/lib/api';
+import { StatCard } from '@/components/StatCard';
 import {
   MessageSquare,
   BrainCircuit,
@@ -80,7 +80,7 @@ export default function OverviewPage() {
               <span className="text-primary">over WhatsApp.</span>
             </h1>
             <p className="text-body max-w-2xl leading-relaxed">
-              JeevSamveda Setu v2 matches LOST and FOUND reports across all pilgrimage centres using
+              JeevSamveda Setu matches LOST and FOUND reports across all pilgrimage centres using
               probabilistic record linkage — working even when names are unknown, languages differ
               and mobile numbers are absent.
             </p>

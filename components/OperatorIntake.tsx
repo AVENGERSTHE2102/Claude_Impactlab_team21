@@ -2,8 +2,8 @@
 
 import { useState, useRef } from 'react';
 import { ImagePlus, Mic, MicOff, Upload, Send } from 'lucide-react';
-import { createReport } from '@/lib/v2/api';
-import type { CreateReportResponse } from '@/lib/v2/api';
+import { createReport } from '@/lib/api';
+import type { CreateReportResponse } from '@/lib/api';
 
 interface OperatorIntakeProps {
   onResult: (data: CreateReportResponse) => void;

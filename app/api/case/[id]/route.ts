@@ -1,8 +1,8 @@
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-import { getPerson, getReport, getCandidatesForQuery, allAudit } from '../../../../../lib/store2';
-import { enrichCandidate } from '../../../../../lib/ingest/enrich';
+import { getPerson, getReport, getCandidatesForQuery, allAudit } from '@/lib/store';
+import { enrichCandidate } from '@/lib/ingest/enrich';
 
 export async function GET(_req: Request, ctx: { params: { id: string } }) {
   try {

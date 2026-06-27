@@ -1,9 +1,9 @@
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-import { allReports, getPerson, reviewQueue } from '../../../../lib/store2';
-import { enrichCandidate } from '../../../../lib/ingest/enrich';
-import type { ReportRecord } from '../../../../lib/types2';
+import { allReports, getPerson, reviewQueue } from '@/lib/store';
+import { enrichCandidate } from '@/lib/ingest/enrich';
+import type { ReportRecord } from '@/lib/types';
 
 function stripHeavyReport(r: ReportRecord): ReportRecord {
   return {

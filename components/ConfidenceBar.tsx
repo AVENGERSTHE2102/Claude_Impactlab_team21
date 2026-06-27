@@ -1,4 +1,4 @@
-import type { Band } from '@/lib/types2';
+import type { Band } from '@/lib/types';
 
 interface ConfidenceBarProps {
   score: number;

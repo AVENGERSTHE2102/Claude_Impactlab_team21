@@ -1,7 +1,7 @@
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-import { transcribeAndClean } from '../../../../lib/voice/index';
+import { transcribeAndClean } from '@/lib/voice/index';
 
 export async function POST(req: Request) {
   try {

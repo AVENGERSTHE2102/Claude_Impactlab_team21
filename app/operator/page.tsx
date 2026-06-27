@@ -1,11 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { broadcast } from '@/lib/v2/api';
-import type { CreateReportResponse } from '@/lib/v2/api';
-import { OperatorIntake } from '@/components/v2/OperatorIntake';
-import { ReviewCard } from '@/components/v2/ReviewCard';
-import { HighlightedTranscript } from '@/components/v2/HighlightedTranscript';
+import { broadcast } from '@/lib/api';
+import type { CreateReportResponse } from '@/lib/api';
+import { OperatorIntake } from '@/components/OperatorIntake';
+import { ReviewCard } from '@/components/ReviewCard';
+import { HighlightedTranscript } from '@/components/HighlightedTranscript';
 import { Image as ImageIcon, Radio, User, MapPin, Clock, Volume2 } from 'lucide-react';
 
 export default function OperatorPage() {

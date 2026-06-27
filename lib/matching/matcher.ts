@@ -7,9 +7,9 @@
  *   MATCHER_IMPL=embed             → EmbedMatcher   (deterministic stub today)
  */
 
-import type { Matcher } from '../types2';
-import { MATCHER_IMPL } from '../config2';
-import { ClaudeMatcher } from '../claude2/adjudicate';
+import type { Matcher } from '../types';
+import { MATCHER_IMPL } from '../config';
+import { ClaudeMatcher } from '../claude/adjudicate';
 import { EmbedMatcher } from './embed';
 
 let cached: Matcher | null = null;

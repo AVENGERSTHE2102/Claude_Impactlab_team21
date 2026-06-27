@@ -1,5 +1,5 @@
 /**
- * JeevSamveda v2 ("Setu") — domain types for the WhatsApp-native
+ * JeevSamveda Setu — domain types for the WhatsApp-native
  * cross-center missing-persons matching engine.
  *
  * Design principle that pervades these types: MISSING ≠ MISMATCH.
@@ -8,9 +8,8 @@
  * probabilistic record linkage, never an equality check.
  */
 
-// Reuse the v1 classification vocabulary so the dashboard/triage stays consistent.
-import type { Severity, PersonCategory } from './types';
-export type { Severity, PersonCategory };
+export type Severity = 'RED' | 'AMBER' | 'GREEN';
+export type PersonCategory = 'CHILD' | 'ELDERLY' | 'ADULT' | 'WOMAN_IN_DISTRESS' | 'MEDICAL';
 
 // ---------------------------------------------------------------------------
 // Primitives

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Map as MLMap } from 'maplibre-gl';
-import type { GeoZone, GeoLandmark, GeoPolice, GeoChokepoint } from '@/lib/v2/api';
+import type { GeoZone, GeoLandmark, GeoPolice, GeoChokepoint } from '@/lib/api';
 
 interface ZoneMapProps {
   zones: GeoZone[];

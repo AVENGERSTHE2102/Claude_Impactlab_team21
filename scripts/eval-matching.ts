@@ -18,12 +18,12 @@
 
 import fs from 'fs';
 import path from 'path';
-import type { Person } from '../lib/types2';
+import type { Person } from '../lib/types';
 import { matchDeterministic } from '../lib/matching/index';
 import { normalizeName } from '../lib/matching/phonetics';
 import { nameKeys, geoForLastSeen, computeBlockingKeys, ageOrd } from '../lib/matching/blocking';
 import { LANDMARKS } from '../lib/gazetteer/landmarks';
-import { AGE_BANDS } from '../lib/config2';
+import { AGE_BANDS } from '../lib/config';
 
 const SEED = path.join(process.cwd(), 'lib', 'data', 'persons.seed.json');
 const persons = JSON.parse(fs.readFileSync(SEED, 'utf8')) as Person[];

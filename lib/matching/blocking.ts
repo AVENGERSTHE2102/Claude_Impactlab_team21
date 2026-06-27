@@ -9,8 +9,8 @@
  * true match. Candidates are ranked by number of overlapping keys and capped.
  */
 
-import type { Person } from '../types2';
-import { ageBandOrd, MAX_CANDIDATES } from '../config2';
+import type { Person } from '../types';
+import { ageBandOrd, MAX_CANDIDATES } from '../config';
 import { phoneticKey, phoneticKeyAlt } from './phonetics';
 import { resolveLandmark } from '../gazetteer';
 

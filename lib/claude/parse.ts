@@ -9,9 +9,9 @@
  * a low confidence for inferred fields so fusion treats them as soft evidence.
  */
 
-import { client, extractJson } from '../claude';
-import { MODELS, AGE_BANDS } from '../config2';
-import type { NormalizedReport, Role } from '../types2';
+import { client, extractJson } from '../anthropic';
+import { MODELS, AGE_BANDS } from '../config';
+import type { NormalizedReport, Role } from '../types';
 
 type AnthropicImageMime = 'image/jpeg' | 'image/png' | 'image/gif' | 'image/webp';
 

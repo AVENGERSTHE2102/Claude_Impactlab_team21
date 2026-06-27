@@ -8,12 +8,12 @@
 
 import type {
   Person, Candidate, ScoredCandidate, ConfirmedMatch, FusionResult,
-} from '../types2';
+} from '../types';
 import { generateCandidates } from './blocking';
 import { extractFeatures } from './features';
 import { fuse } from './fuse';
 import { getMatcher } from './matcher';
-import * as store from '../store2';
+import * as store from '../store';
 import { resolveLandmark } from '../gazetteer';
 
 export interface DeterministicMatch {

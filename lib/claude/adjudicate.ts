@@ -12,9 +12,9 @@
  * or reporter handles.
  */
 
-import { client, extractJson } from '../claude';
-import { MODELS } from '../config2';
-import type { Matcher, MatchInput, AdjudicationResult, Person } from '../types2';
+import { client, extractJson } from '../anthropic';
+import { MODELS } from '../config';
+import type { Matcher, MatchInput, AdjudicationResult, Person } from '../types';
 
 function descriptor(p: Person) {
   return {
